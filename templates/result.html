@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interview Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="result-container">
+    <div class="result-card">
+
+        <h1>🎉 AI Interview Report</h1>
+
+        <div class="result-score">Overall Score: {{ overall }}%</div>
+
+        {% for item in results %}
+
+        <div class="result-item-card">
+
+            <h3>{{ item.question }}</h3>
+
+            <p><strong>Your Answer:</strong></p>
+
+            <p>{{ item.answer }}</p>
+
+            <p><strong>Score:</strong> {{ item.score }}/10</p>
+
+            <h4>AI Feedback</h4>
+
+            <pre class="result-feedback">{{ item.feedback }}</pre>
+
+        </div>
+
+        {% endfor %}
+
+        <a href="/dashboard">
+            <button type="button">Back to Dashboard</button>
+        </a>
+
+    </div>
+</div>
+
+</body>
+</html>

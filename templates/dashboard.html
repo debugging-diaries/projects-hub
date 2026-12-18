@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | AI Interview Generator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>AI INTERVIEW GENERATOR</h1>
+        <p>Your Personal AI-Powered Interview Preparation Platform</p>
+    </header>
+
+    <main class="dashboard-container">
+
+        <div class="dashboard-header">
+            <h1>Welcome, {{ session['user'] }}!</h1>
+            <p>Ready to improve your interview skills?</p>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-container">
+                    {% for message in messages %}
+                        <p class="flash-message">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <div class="dashboard-cards">
+
+            <div class="dashboard-card">
+                <h3>Total Interviews</h3>
+                <h2>{{ total }}</h2>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Average Score</h3>
+                <h2>{{ average }}%</h2>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Best Score</h3>
+                <h2>{{ best }}%</h2>
+            </div>
+
+        </div>
+
+        <div class="dashboard-card">
+            <h2>Start Your Interview Preparation</h2>
+
+            <p>
+                Upload your resume and let AI generate
+                personalized interview questions for you.
+            </p>
+
+            <div class="dashboard-actions">
+
+                <a href="{{ url_for('start_interview') }}"
+                   class="start-interview-btn">
+                    Start Interview
+                </a>
+
+                <a href="{{ url_for('upload_resume') }}">
+                    Upload Resume
+                </a>
+
+                <a href="{{ url_for('history') }}">
+                    Interview History
+                </a>
+
+                <a href="{{ url_for('logout') }}">
+                    Logout
+                </a>
+
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 AI Interview Generator | All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>

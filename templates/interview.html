@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>AI Interview</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>AI Interview Platform</h1>
+
+<div class="progress">
+
+</div>
+
+</div>
+
+<h3>
+
+Question {{number}} of {{total}}
+
+</h3>
+
+<p class="question">
+
+{{question}}
+
+</p>
+
+
+<form method="POST">
+
+<textarea
+id="answer"
+name="answer"
+rows="8"
+placeholder="Type your answer here..."
+required></textarea>
+
+<br><br>
+
+<button type="submit">
+
+Next →
+
+</button>
+
+</form>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Upload Resume</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="upload-container">
+    <div class="upload-card">
+
+        <h2>Upload Resume</h2>
+
+        <form method="POST"
+        enctype="multipart/form-data">
+
+            <label for="role">Job Role</label>
+            <select id="role" name="role" required>
+
+                <option value="">Select Job Role</option>
+
+                <option>Python Developer</option>
+
+                <option>AI Engineer</option>
+
+                <option>Data Scientist</option>
+
+                <option>Java Developer</option>
+
+                <option>Web Developer</option>
+
+            </select>
+
+            <label for="resume">Resume (PDF)</label>
+            <input
+                id="resume"
+                type="file"
+                name="resume"
+                accept=".pdf"
+                required>
+
+            <button type="submit">
+
+                Upload Resume
+
+            </button>
+
+        </form>
+
+        <a class="back-home" href="/dashboard">
+
+            Back to Dashboard
+
+        </a>
+
+    </div>
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Interview Generator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>AI INTERVIEW GENERATOR</h1>
+        <p>Your Personal AI-Powered Interview Preparation Platform</p>
+    </header>
+
+    <main class="hero">
+
+        <div class="hero-content">
+
+            <h2>Prepare. Practice. Succeed.</h2>
+
+            <p>
+                Prepare for interviews using Artificial Intelligence.
+                Upload your resume, answer personalized questions,
+                and improve your interview skills.
+            </p>
+
+            <div class="buttons">
+
+                <a href="{{ url_for('register') }}"
+                   class="btn register-btn">
+                    Register
+                </a>
+
+                <a href="{{ url_for('login') }}"
+                   class="btn login-btn">
+                    Login
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 AI Interview Generator | All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>
+

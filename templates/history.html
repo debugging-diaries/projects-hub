@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interview History</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Interview History</h1>
+
+<table>
+
+<tr>
+<th>Date</th>
+<th>Score</th>
+<th>Status</th>
+</tr>
+
+{% for interview in interviews %}
+
+<tr>
+
+<td>{{ interview.created_at }}</td>
+
+<td>{{ interview.score }}%</td>
+
+<td>{{ interview.report }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<a href="/dashboard">
+<button>Back</button>
+</a>
+
+</div>
+
+</body>
+</html>

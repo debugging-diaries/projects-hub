@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interview Questions</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="interview-container">
+    <div class="interview-card">
+
+        <h2>AI Interview</h2>
+
+        <p>Question {{ number }} of {{ total }}</p>
+
+        <h3 id="question-text">{{ question }}</h3>
+
+        <button type="button" id="speakBtn" onclick="speakQuestion()">Speak Question</button>
+        <p id="voice-status"></p>
+
+        <form method="POST" action="/question">
+
+            <textarea
+                id="answer-input"
+                name="answer"
+                placeholder="Type or speak your answer here..."
+                rows="6"
+                required></textarea>
+
+            <br><br>
+
+            <button type="button" id="micBtn" onclick="toggleAnswerMic()">Speak Answer (Mic)</button>
+            <button type="submit">Submit Answer</button>
+
+            <p id="mic-status"></p>
+
+        </form>
+
+    </div>
+</div>
+
+<script>
+function speakQuestion() {
+    const qEl = document.getElementById("question-text");
+    const statusEl = document.getElementById("voice-status");
+
+    if (!qEl || !("speechSynthesis" in window)) {
+        if (statusEl) statusEl.innerText = "Question speech is not supported in this browser.";
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(qEl.innerText.trim());
+    utterance.lang = "en-US";
+
+    utterance.onstart = () => {
+        if (statusEl) statusEl.innerText = "Speaking question...";
+    };
+    utterance.onend = () => {
+        if (statusEl) statusEl.innerText = "";
+    };
+
+    window.speechSynthesis.speak(utterance);
+}
+
+let recognition = null;
+let isListening = false;
+
+function toggleAnswerMic() {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const statusEl = document.getElementById("mic-status");
+    const btnEl = document.getElementById("micBtn");
+    const ansEl = document.getElementById("answer-input");
+
+    if (!SpeechRecognition) {
+        if (statusEl) statusEl.innerText = "Microphone speech-to-text works best in Chrome or Edge.";
+        return;
+    }
+
+    if (isListening && recognition) {
+        recognition.stop();
+        return;
+    }
+
+    recognition = new SpeechRecognition();
+    recognition.lang = "en-US";
+    recognition.interimResults = true;
+    recognition.continuous = true;
+
+    let finalTranscript = "";
+
+    recognition.onstart = () => {
+        isListening = true;
+        if (btnEl) btnEl.innerText = "Stop Mic";
+        if (statusEl) statusEl.innerText = "Listening... speak your answer clearly.";
+    };
+
+    recognition.onresult = (event) => {
+        let interimTranscript = "";
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+            const transcript = event.results[i][0].transcript;
+            if (event.results[i].isFinal) {
+                finalTranscript += transcript + " ";
+            } else {
+                interimTranscript += transcript;
+            }
+        }
+        if (statusEl) {
+            statusEl.innerText = "Heard: " + (finalTranscript + interimTranscript).trim();
+        }
+    };
+
+    recognition.onerror = (event) => {
+        if (statusEl) statusEl.innerText = "Mic error: " + event.error;
+    };
+
+    recognition.onend = () => {
+        isListening = false;
+        if (btnEl) btnEl.innerText = "Speak Answer (Mic)";
+        const cleaned = finalTranscript.trim();
+        if (cleaned && ansEl) {
+            ansEl.value = ansEl.value ? (ansEl.value.trim() + " " + cleaned) : cleaned;
+            if (statusEl) statusEl.innerText = "Spoken answer added. Review and click Submit Answer.";
+        } else if (statusEl) {
+            statusEl.innerText = "Mic stopped.";
+        }
+    };
+
+    recognition.start();
+}
+</script>
+
+</body>
+</html>
